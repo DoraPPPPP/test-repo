@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    # Bạn có thể đổi tên 'database' ở cuối thành tên Database MySQL thực tế của bạn (ví dụ: identity_service)
+    url: jdbc:mysql://localhost:3306/identity_service?useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    # update: Tự động tạo bảng hoặc cập nhật thêm cột mới vào database dựa trên code Java của bạn mà không làm mất dữ liệu cũ
+    hibernate:
+      ddl-auto: update
+    # In các câu lệnh SQL ra cửa sổ Console để bạn dễ theo dõi và debug khi code chạy
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
